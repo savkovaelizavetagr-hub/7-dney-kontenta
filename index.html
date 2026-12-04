@@ -57,12 +57,10 @@ b{font-weight:500}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,24,21,.30) 0%,rgba(28,24,21,.22) 45%,rgba(28,24,21,.42) 100%)}
 .cover-inner{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:clamp(16px,5vw,52px);color:#fff;text-align:center}
 .cover-corners{width:100%;display:flex;justify-content:space-between;gap:12px;font-size:clamp(.7rem,2.1vw,1.05rem);font-weight:300;color:#fff}
-.cover-title{display:flex;flex-direction:column;align-items:center;margin-top:auto}
+.cover-title{display:flex;flex-direction:column;align-items:center}
 .cover-title .pre{font-family:var(--script);font-style:italic;font-weight:300;font-size:clamp(1.3rem,4.2vw,2.1rem);line-height:1;margin-bottom:4px}
 .cover-inner h1{font-size:clamp(2.6rem,8vw,5.4rem);font-weight:300;line-height:1;color:#fff;white-space:nowrap}
-.cover-bottom{font-size:clamp(.8rem,2.5vw,1.25rem);font-weight:300;color:#fff;margin-top:clamp(6px,1.2vw,14px)}
-/* фото с башней в центре: заголовок внизу, на диванах, чтобы не закрывать башню */
-.cover-inner{justify-content:flex-start;padding-bottom:clamp(16px,3.4vw,40px)}
+.cover-bottom{font-size:clamp(.8rem,2.5vw,1.25rem);font-weight:300;color:#fff}
 @media (max-width:600px){.cover{aspect-ratio:auto;height:118vw;max-height:560px}.cover-inner h1{font-size:11.5vw}}
 
 /* вступление */
