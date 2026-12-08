@@ -74,6 +74,7 @@ b{font-weight:500}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .rules div{border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .rules strong{font-family:var(--script);font-style:italic;font-weight:400;font-size:1.5rem;line-height:1.05}
+.rules div:last-child:nth-child(odd){grid-column:1/-1}
 .rules small{font-size:.9rem;color:var(--muted);line-height:1.4}
 @media (max-width:560px){.rules{grid-template-columns:1fr}}
 
@@ -221,7 +222,6 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
       <div><strong>пишем текст заранее</strong><small>Я никогда не сочиняю на ходу: это забирает очень много энергии. Сначала выгрузите мысль потоком, своими словами, а потом разложите по структуре</small></div>
       <div><strong>заголовок — главное</strong><small>Первая фраза решает, досмотрят рилс или пролистают. Напишите 2–3 варианта и выберите самый понятный</small></div>
       <div><strong>снимаем легко</strong><small>В одном и том же месте, где вам комфортно и нравится, как вы выглядите. Снимать должно быть легко, чтобы делать это каждый день</small></div>
-      <div><strong>смотрим отклик</strong><small>Каждый день один рилс. Выложили — посмотрели, что откликнулось. На седьмой день масштабируем то, что сработало</small></div>
     </div>
     <p class="muted indent-s">Структура каждого рилс одна: заголовок → смысл → вывод → призыв к действию</p>
   </header>
