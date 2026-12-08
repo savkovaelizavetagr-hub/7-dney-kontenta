@@ -179,6 +179,31 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
 .card.dark .ct{font-weight:300;font-size:1.9rem}
 .card.dark .cd{color:#dcd7d0;line-height:1.7}
 @media (max-width:620px){.cards{grid-template-columns:1fr}}
+/* разделы-обложки и карточка банка */
+body{overflow-x:clip}
+.chapter{position:relative;width:100vw;margin-left:calc(50% - 50vw);aspect-ratio:16/8;min-height:280px;max-height:560px;display:flex;overflow:hidden;background:#2b2724;margin-top:96px}
+.chapter-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}
+.chapter::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,24,21,.46) 0%,rgba(28,24,21,.36) 50%,rgba(28,24,21,.56) 100%)}
+.chapter-inner{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto;padding:clamp(16px,4vw,44px) max(20px,env(safe-area-inset-left,0px));color:#fff;text-align:center}
+.chapter-corners{width:100%;display:flex;justify-content:space-between;gap:12px;font-size:clamp(.7rem,2vw,1rem);font-weight:300}
+.chapter-title{display:flex;flex-direction:column;align-items:center;gap:8px}
+.chapter-title .pre{font-family:var(--script);font-style:italic;font-weight:300;font-size:clamp(1.3rem,4.4vw,2.3rem);line-height:1}
+.chapter-title h2{font-size:clamp(2.8rem,10vw,6.4rem);color:#fff}
+.chapter-bottom{font-size:clamp(.8rem,2.4vw,1.15rem);font-weight:300}
+.chapter.dense::after{background:linear-gradient(180deg,rgba(28,24,21,.56) 0%,rgba(28,24,21,.5) 50%,rgba(28,24,21,.64) 100%)}
+.chapter + section{padding-top:52px}
+@media (max-width:600px){.chapter{aspect-ratio:auto;height:88vw;margin-top:64px}}
+.bank-card{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);background:#2b2724;color:#fdfcfa;text-decoration:none;overflow:hidden;transition:opacity .15s}
+.bank-card:hover{opacity:.94}
+.bank-card img{width:100%;height:100%;min-height:200px;object-fit:cover;display:block}
+.bank-card .bc-in{display:flex;flex-direction:column;gap:8px;padding:22px 24px}
+.bank-card .bc-k{font-size:.8rem;color:#cfc4b6}
+.bank-card .bc-t{font-family:var(--script);font-style:italic;font-weight:300;font-size:clamp(2.1rem,6vw,2.9rem);line-height:.95}
+.bank-card .bc-d{font-size:.95rem;color:#e9e4dd;line-height:1.45}
+.bank-card .bc-go{margin-top:auto;padding-top:10px;font-family:var(--script);font-style:italic;font-size:1.35rem;color:#fff}
+@media (max-width:560px){.bank-card{grid-template-columns:1fr}.bank-card img{min-height:0;aspect-ratio:16/9;height:auto}}
+.write-link{font-size:.9rem;color:var(--muted)}
+.write-link a{color:var(--taupe)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -214,7 +239,8 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
       <a href="#d6"><span class="n">6</span><span class="t">90 дней зимы</span></a>
       <a href="#d7"><span class="n">7</span><span class="t">с другой стороны</span></a>
     </nav>
-    <div class="bank-link"><span class="script">в конце материала</span><small><a href="#write">как мы пишем</a> · <a href="#hooks">банк заголовков: 94 моих заголовка по формулам</a></small></div>
+    <a class="bank-card" href="#hooks-start"><img src="img/bank.jpg" alt=""><span class="bc-in"><span class="bc-k">в конце материала · бонус</span><span class="bc-t">банк заголовков</span><span class="bc-d">94 моих заголовка по формулам, которые можно раскручивать под свою тему</span><span class="bc-go">перейти к заголовкам →</span></span></a>
+    <p class="write-link">а перед банком — <a href="#write">как мы пишем</a>: логика по шагам</p>
 
     <p class="lead-sm">перед тем как снимать</p>
     <div class="rules">
@@ -224,6 +250,18 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
     </div>
     <p class="muted indent-s">Структура каждого рилс одна: заголовок → смысл → вывод → призыв к действию</p>
   </header>
+
+  <div class="chapter" id="plan">
+    <img class="chapter-img" src="img/plan.jpg" alt="">
+    <div class="chapter-inner">
+      <div class="chapter-corners"><span>часть первая</span><span>закрытый клуб «секрет»</span></div>
+      <div class="chapter-title">
+        <span class="pre">начинаем</span>
+        <h2 class="script">план на семь дней</h2>
+      </div>
+      <p class="chapter-bottom">каждый день — один рилс</p>
+    </div>
+  </div>
 
   <!-- ДЕНЬ 1 -->
   <section id="d1">
@@ -554,19 +592,27 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
         <li><div><p class="wt">Определяем мысль (убеждение), которую хотим раскрыть</p></div></li>
         <li><div><p class="wt">В потоке выписываем свои мысли на этот счёт</p></div></li>
         <li><div><p class="wt">Читаем вслух, убираем всё лишнее, какие-то усложнения</p><p class="wd">И задаём себе вопрос: понятно ли, какую мысль я здесь озвучиваю? Не пытаюсь ли я сглаживать углы?</p></div></li>
-        <li><div><p class="wt">Выбираем заголовок</p><p class="wd">Можете выбирать его из этого файла: <a href="#hooks">банк заголовков</a> чуть ниже</p></div></li>
+        <li><div><p class="wt">Выбираем заголовок</p><p class="wd">Можете выбирать его из этого файла: <a href="#hooks-start">банк заголовков</a> чуть ниже</p></div></li>
         <li><div><p class="wt">Читаем полностью и идём записывать видео</p></div></li>
       </ol>
     </div>
   </section>
 
+  <div class="chapter dense" id="hooks-start">
+    <img class="chapter-img" src="img/bank.jpg" alt="">
+    <div class="chapter-inner">
+      <div class="chapter-corners"><span>часть вторая</span><span>закрытый клуб «секрет»</span></div>
+      <div class="chapter-title">
+        <span class="pre">мои заголовки по формулам</span>
+        <h2 class="script">банк заголовков</h2>
+      </div>
+      <p class="chapter-bottom">94 заголовка, которые можно раскручивать под свою тему</p>
+    </div>
+  </div>
+
   <!-- БАНК ЗАГОЛОВКОВ -->
   <section id="hooks">
     <div class="stack">
-      <div class="head">
-        <p class="lead-sm">бонус к неделе</p>
-        <h2 class="script">банк заголовков</h2>
-      </div>
       <p class="indent-s">Здесь мои заголовки из рилс, разложенные по формулам. Я придумывала их сама, а не брала готовые. Под каждой формулой мои заголовки на разные темы: блог, деньги, отношения, состояние, внешность, путешествия</p>
       <p class="quote s indent">берите формулу и раскручивайте её под свою тему</p>
       <div class="ask indent-s">
