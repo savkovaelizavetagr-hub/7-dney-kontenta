@@ -154,6 +154,29 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
 .mine{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .mine li{font-family:var(--script);font-style:italic;font-weight:400;font-size:clamp(1.25rem,3.6vw,1.5rem);line-height:1.2;padding-block:11px;border-bottom:1px solid var(--line)}
 .topic{font-family:var(--sans);font-style:normal;font-size:.72rem;font-weight:300;color:var(--muted);border:1px solid var(--line);padding:1px 7px;margin-left:8px;vertical-align:.2em;white-space:nowrap}
+/* как мы пишем */
+.wsteps{list-style:none;margin:0;padding:0;counter-reset:w;display:flex;flex-direction:column}
+.wsteps li{counter-increment:w;display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 12px;padding-block:16px;border-top:1px solid var(--line)}
+.wsteps li:last-child{border-bottom:1px solid var(--line)}
+.wsteps li::before{content:"(0" counter(w) ")";font-size:.82rem;color:var(--taupe);padding-top:.45em}
+.wsteps .wt{font-family:var(--script);font-style:italic;font-weight:400;font-size:clamp(1.35rem,3.9vw,1.65rem);line-height:1.15}
+.wsteps .wd{margin-top:6px;color:var(--fg)}
+.wsteps .wd a{color:var(--taupe)}
+/* концовка */
+.end-rule{background:var(--soft);padding:24px;display:flex;flex-direction:column;gap:16px}
+.end-rule .lbl{font-size:.82rem;color:var(--muted)}
+.end-rule .rt{font-family:var(--script);font-style:italic;font-weight:300;font-size:clamp(1.9rem,5.6vw,2.6rem);line-height:1}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .cn{font-size:.82rem;color:var(--taupe)}
+.card .ct{font-family:var(--script);font-style:italic;font-weight:400;font-size:1.65rem;line-height:1.05}
+.card .cd{font-size:.95rem;line-height:1.45}
+.card .cx{background:var(--soft);padding:12px 14px;font-size:.92rem;line-height:1.45;color:#3d3a36;margin-top:auto}
+.card .cx span{display:block;color:var(--taupe);font-size:.8rem;margin-bottom:2px}
+.card.dark{background:#2b2724;border-color:#2b2724;color:#fdfcfa}
+.card.dark .ct{font-weight:300;font-size:1.9rem}
+.card.dark .cd{color:#dcd7d0;line-height:1.7}
+@media (max-width:620px){.cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -190,7 +213,7 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
       <a href="#d6"><span class="n">6</span><span class="t">90 дней зимы</span></a>
       <a href="#d7"><span class="n">7</span><span class="t">часть вторая</span></a>
     </nav>
-    <a class="bank-link" href="#hooks"><span class="script">+ банк заголовков</span><small>в конце материала: 94 моих заголовков по формулам, которые можно раскручивать под свою тему</small></a>
+    <div class="bank-link"><span class="script">в конце материала</span><small><a href="#write">как мы пишем</a> · <a href="#hooks">банк заголовков: 92 моих заголовков по формулам</a> · <a href="#ending">что писать в конце рилс</a></small></div>
 
     <div class="task">
       <div class="t-title">с чего начать</div>
@@ -503,6 +526,23 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
     </div>
   </section>
 
+  <!-- КАК МЫ ПИШЕМ -->
+  <section id="write">
+    <div class="stack">
+      <div class="head">
+        <p class="lead-sm">логика</p>
+        <h2 class="script">как мы пишем</h2>
+      </div>
+      <ol class="wsteps">
+        <li><div><p class="wt">Определяем мысль (убеждение), которую хотим раскрыть</p></div></li>
+        <li><div><p class="wt">В потоке выписываем свои мысли на этот счёт</p></div></li>
+        <li><div><p class="wt">Читаем вслух, убираем всё лишнее, какие-то усложнения</p><p class="wd">И задаём себе вопрос: понятно ли, какую мысль я здесь озвучиваю? Не пытаюсь ли я сглаживать углы?</p></div></li>
+        <li><div><p class="wt">Выбираем заголовок</p><p class="wd">Можете выбирать его из этого файла: <a href="#hooks">банк заголовков</a> чуть ниже</p></div></li>
+        <li><div><p class="wt">Читаем полностью и идём записывать видео</p></div></li>
+      </ol>
+    </div>
+  </section>
+
   <!-- БАНК ЗАГОЛОВКОВ -->
   <section id="hooks">
     <div class="stack">
@@ -533,7 +573,7 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
     </div>
     <div class="bank">
       <article class="bk" id="hk1">
-        <div class="bk-head"><span class="bk-n">1</span><h3 class="script">совет</h3><span class="bk-c">37 заголовков</span></div>
+        <div class="bk-head"><span class="bk-n">1</span><h3 class="script">совет</h3><span class="bk-c">35 заголовков</span></div>
         <p class="bk-why">Вы делитесь конкретным советом или рекомендацией, как подруге. Человек сразу понимает, что получит из этого видео, и остаётся, чтобы досмотреть</p>
         <div class="groups">
           <div class="fg"><p class="fl">Всего один совет, который я бы дала себе в …</p><ul class="mine">
@@ -573,10 +613,6 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
           <div class="fg"><p class="fl">Всё, что нужно сделать …, чтобы …</p><ul class="mine">
             <li>Всё, что нужно сделать любой девушке, чтобы жить жизнь своей мечты<span class="topic">образ жизни</span></li>
             <li>Единственное, что нужно сделать каждой девушке, — это стать lowkey rich<span class="topic">деньги</span></li>
-          </ul></div>
-          <div class="fg"><p class="fl">Если вы …, [совет в двух словах]</p><ul class="mine">
-            <li>Если вы чего-то очень сильно хотите, снижайте значимость<span class="topic">состояние</span></li>
-            <li>Если ты красивая, пользуйся этим<span class="topic">жизнь</span></li>
           </ul></div>
           <div class="fg"><p class="fl">Если ты …, досмотри это видео до конца</p><ul class="mine">
             <li>Досмотри это видео до конца, если сейчас ты проживаешь кризис или сложный этап<span class="topic">состояние</span></li>
@@ -726,6 +762,37 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
     <div class="task">
       <div class="t-title">мои варианты заголовков</div>
       <div><label for="hk">Раскрутите 2–3 формулы под свою тему <span>— каждый вариант с новой строки</span></label><textarea id="hk" data-save></textarea></div>
+    </div>
+  </section>
+
+  <!-- КОНЦОВКА -->
+  <section id="ending">
+    <div class="stack">
+      <div class="head">
+        <p class="lead-sm">концовка</p>
+        <h2 class="script">что писать в конце рилс</h2>
+      </div>
+      <p class="muted indent-s"><span class="br">главное правило и 7 вариантов</span></p>
+      <div class="end-rule">
+        <span class="lbl">главное правило</span>
+        <p class="rt">описание — это продолжение рилса</p>
+        <ul class="stars">
+          <li>Ответ на главный вопрос даём <b>в самом видео</b>. В описании — то, что не влезло в 60 секунд: подробности, остальные пункты, шаги</li>
+          <li>Если в рилсе вы говорите «рассказала в описании», <b>там это обязательно должно быть</b></li>
+          <li>Не тратьте время в рилсе на «смотрите в следующем видео» — это работает, только когда есть сюжет и серийность. Лучше свести <b>на описание, на подписку или на материал</b></li>
+        </ul>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="cn">(01)</span><p class="ct">остальные пункты и шаги</p><p class="cd">В рилсе оставляем 2–3 самых ключевых пункта, остальные — в описании</p><p class="cx"><span>[ пример ]</span>«об остальных принципах, которые помогают мне прийти к финансовой свободе, я рассказала в описании»</p></div>
+        <div class="card"><span class="cn">(02)</span><p class="ct">подробный пост</p><p class="cd">Раскрываем мысль глубже: ваш опыт, история, как это сделать</p><p class="cx"><span>[ пример ]</span>«как это сделать, я подробно делюсь в описании»</p></div>
+        <div class="card"><span class="cn">(03)</span><p class="ct">небольшой материал</p><p class="cd">5 фраз, вопросов или короткий чек-лист можно дать прямо в описании, без отдельного файла</p><p class="cx"><span>[ пример ]</span>«в описании оставила пять фраз, которые помогут развить в себе этот навык»</p></div>
+        <div class="card"><span class="cn">(04)</span><p class="ct">лид-магнит</p><p class="cd">Материал большой — гайд, воркбук, подкаст? В описании сводим к нему: по кодовому слову или ссылке</p><p class="cx"><span>[ пример ]</span>«по слову «key» делюсь подробным гайдом к финансовой свободе»</p></div>
+        <div class="card"><span class="cn">(05)</span><p class="ct">призыв подписаться</p><p class="cd">Зовём остаться в блоге тех, кому откликается тема</p><p class="cx"><span>[ пример ]</span>«ещё больше о финансовой свободе я делюсь в своём блоге. подписывайтесь»</p></div>
+        <div class="card"><span class="cn">(06)</span><p class="ct">вопрос</p><p class="cd">Вопрос, который не уместился в видео, выносим в описание и зовём в комментарии</p><p class="cx"><span>[ пример ]</span>«пишите в комментариях, что я упустила или в чём вы себя узнали»</p></div>
+        <div class="card"><span class="cn">(07)</span><p class="ct">продающее описание</p><p class="cd">В самом рилсе не говорим о продукте: поднимаем классную тему, а в описании рассказываем о своём продукте, услуге или туре. Так ролик остаётся охватным и при этом продаёт</p><p class="cx"><span>[ пример ]</span>вдохновляющий рилс про свободу и путешествия → в описании рассказ про ваш тур и как туда попасть</p></div>
+        <div class="card dark"><p class="ct">варианты можно сочетать</p><p class="cd">подробный пост + вопрос в конце<br>остальные пункты + лид-магнит<br>продающее описание + призыв подписаться</p></div>
+      </div>
+      <p class="quote s indent-s">главное — описание продолжает мысль рилса, а не живёт отдельно</p>
     </div>
   </section>
 
