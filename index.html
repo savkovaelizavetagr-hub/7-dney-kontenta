@@ -214,11 +214,6 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
     </nav>
     <div class="bank-link"><span class="script">в конце материала</span><small><a href="#write">как мы пишем</a> · <a href="#hooks">банк заголовков: 93 моих заголовка по формулам</a> · <a href="#ending">что писать в конце рилс</a></small></div>
 
-    <div class="task">
-      <div class="t-title">с чего начать</div>
-      <div><label for="theme">Моя большая тема или задача моей аудитории <span>— о чём будут все семь рилс</span></label><input type="text" id="theme" data-save placeholder="например: как вырастить блог"></div>
-    </div>
-
     <p class="lead-sm">перед тем как снимать</p>
     <div class="rules">
       <div><strong>пишем текст заранее</strong><small>Я никогда не сочиняю на ходу: это забирает очень много энергии. Сначала выгрузите мысль потоком, своими словами, а потом разложите по структуре</small></div>
@@ -836,7 +831,7 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
   render();
   var btn=document.getElementById("copy"),st=document.getElementById("copy-status"),fb=document.getElementById("copy-fallback");
   btn.addEventListener("click",function(){
-    var parts=["7 дней контента","","Моя тема: "+(document.getElementById("theme").value.trim()||"—"),""];
+    var parts=["7 дней контента",""];
     for(var i=1;i<=7;i++){
       parts.push("День "+i+": "+(document.getElementById("h"+i).value.trim()||"—"));
       parts.push(document.getElementById("s"+i).value.trim()||"—");
