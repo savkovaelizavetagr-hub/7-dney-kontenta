@@ -127,6 +127,33 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
 .final{padding-block:88px 24px;display:flex;flex-direction:column;gap:24px}
 .final h2{font-size:clamp(2.8rem,9.5vw,4.4rem)}
 footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
+/* банк заголовков */
+.bank-link{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);padding:14px 16px;text-decoration:none;transition:border-color .15s}
+.bank-link:hover{border-color:var(--taupe)}
+.bank-link .script{font-size:1.6rem;line-height:1.05;color:var(--fg)}
+.bank-link small{font-size:.86rem;color:var(--muted);line-height:1.4}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:baseline}
+.steps li::before{content:"(0" counter(s) ")";font-size:.82rem;color:var(--taupe);flex:none;width:34px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{border:1px solid var(--line);padding:6px 14px;text-decoration:none;font-family:var(--script);font-style:italic;font-size:1.2rem;line-height:1.1;transition:border-color .15s}
+.toc a:hover{border-color:var(--taupe)}
+.toc a span{font-family:var(--sans);font-style:normal;font-size:.75rem;color:var(--taupe);margin-right:6px}
+.bank{display:flex;flex-direction:column;margin-bottom:40px}
+.bk{display:flex;flex-direction:column;gap:18px;padding-block:52px 8px;border-top:1px solid var(--line)}
+.bk:first-child{border-top:none;padding-top:36px}
+.bk-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+.bk-n{font-size:.8rem;color:var(--taupe);border:1px solid var(--taupe);border-radius:50%;width:30px;height:30px;flex:none;display:grid;place-items:center;transform:translateY(-4px)}
+.bk-head h3{font-size:clamp(2.3rem,7.5vw,3.1rem)}
+.bk-c{font-size:.82rem;color:var(--muted)}
+.bk-why{max-width:38em}
+.groups{display:flex;flex-direction:column;gap:20px}
+.fg{display:flex;flex-direction:column}
+.fl{background:var(--soft);padding:12px 16px 12px 40px;position:relative;font-size:1rem;line-height:1.4}
+.fl::before{content:"✻";position:absolute;left:16px;top:12px;color:var(--taupe);font-size:.85em}
+.mine{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.mine li{font-family:var(--script);font-style:italic;font-weight:400;font-size:clamp(1.25rem,3.6vw,1.5rem);line-height:1.2;padding-block:11px;border-bottom:1px solid var(--line)}
+.topic{font-family:var(--sans);font-style:normal;font-size:.72rem;font-weight:300;color:var(--muted);border:1px solid var(--line);padding:1px 7px;margin-left:8px;vertical-align:.2em;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -163,6 +190,7 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
       <a href="#d6"><span class="n">6</span><span class="t">90 дней зимы</span></a>
       <a href="#d7"><span class="n">7</span><span class="t">часть вторая</span></a>
     </nav>
+    <a class="bank-link" href="#hooks"><span class="script">+ банк заголовков</span><small>в конце материала: 94 моих заголовков по формулам, которые можно раскручивать под свою тему</small></a>
 
     <div class="task">
       <div class="t-title">с чего начать</div>
@@ -475,11 +503,237 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
     </div>
   </section>
 
+  <!-- БАНК ЗАГОЛОВКОВ -->
+  <section id="hooks">
+    <div class="stack">
+      <div class="head">
+        <p class="lead-sm">бонус к неделе</p>
+        <h2 class="script">банк заголовков</h2>
+      </div>
+      <p class="indent-s">Здесь мои заголовки из рилс, разложенные по формулам. Я придумывала их сама, а не брала готовые. Под каждой формулой мои заголовки на разные темы: блог, деньги, отношения, состояние, внешность, путешествия</p>
+      <p class="quote s indent">берите формулу и раскручивайте её под свою тему</p>
+      <div class="ask indent-s">
+        <span class="lbl">как раскрутить заголовок</span>
+        <ol class="steps">
+          <li>Выберите формулу, которая подходит к мысли вашего рилс</li>
+          <li>Подставьте свою тему, свой опыт и свои слова. Так, как сказали бы в жизни</li>
+          <li>Напишите 2–3 варианта, прочитайте вслух и выберите самый понятный</li>
+        </ol>
+      </div>
+      <div class="example">
+        <span class="eh">нет заголовка, который точно сработает</span>
+        <p>У меня есть набор из 5–7 универсальных заголовков, которые у меня работают. Но чтобы их найти, мне пришлось попробовать около 50. Поэтому не бойтесь тестировать: выкладываем, смотрим, наблюдаем. Если вам самой кажется, что заголовок уже приелся, не используйте его</p>
+      </div>
+      <nav class="toc" aria-label="Типы заголовков">
+        <a href="#hk1"><span>1</span>совет</a>
+        <a href="#hk2"><span>2</span>цель</a>
+        <a href="#hk3"><span>3</span>ролевая модель</a>
+        <a href="#hk4"><span>4</span>противоречие</a>
+      </nav>
+    </div>
+    <div class="bank">
+      <article class="bk" id="hk1">
+        <div class="bk-head"><span class="bk-n">1</span><h3 class="script">совет</h3><span class="bk-c">37 заголовков</span></div>
+        <p class="bk-why">Вы делитесь конкретным советом или рекомендацией, как подруге. Человек сразу понимает, что получит из этого видео, и остаётся, чтобы досмотреть</p>
+        <div class="groups">
+          <div class="fg"><p class="fl">Всего один совет, который я бы дала себе в …</p><ul class="mine">
+            <li>Всего один совет, который я бы дала себе в 25 лет<span class="topic">жизнь</span></li>
+            <li>Советы, которые я хотела бы услышать в 18, а не в 25 лет<span class="topic">жизнь</span></li>
+            <li>Мой главный совет молодым девушкам<span class="topic">жизнь</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Что я хотела бы знать до того, как …</p><ul class="mine">
+            <li>Что я хотела бы знать до того, как решилась на установку виниров, и почему-то об этом никто не говорит<span class="topic">внешность</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Чтобы …, вам нужно развить всего один навык / нужно всего лишь …</p><ul class="mine">
+            <li>Чтобы ваш блог быстро вырос, вам нужно развить всего один навык<span class="topic">блог</span></li>
+            <li>Один из самых важных навыков, которому стоит научиться каждому, кто хочет быстро изменить свою жизнь<span class="topic">энергия</span></li>
+            <li>Чтобы получать в своей жизни всё, что угодно, нужно всего лишь отказаться от понятия нормы и ненормы<span class="topic">состояние</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Если бы мне нужно было …, вот 3 шага, с которых я бы начала</p><ul class="mine">
+            <li>Если бы я хотела стать неприлично богатой женщиной к 35 годам, вот 3 шага, с которых я бы начала<span class="topic">деньги</span></li>
+            <li>Что бы я делала, если бы мне нужно было создать свой капитал за пару лет?<span class="topic">деньги</span></li>
+            <li>Дайте мне одну минуту, и я расскажу, какие мысли реально приведут вас к финансовой свободе<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Правило, которое / мысль, которую я взяла у …</p><ul class="mine">
+            <li>Правило, которое я взяла из общения с роскошными и очень богатыми женщинами<span class="topic">отношения</span></li>
+            <li>Принцип, который я взяла у очень богатых женщин: они не тратят деньги на дешёвый дофамин<span class="topic">деньги</span></li>
+            <li>Мысль, которую я взяла у очень богатых женщин, и она полностью поменяла моё отношение к деньгам<span class="topic">деньги</span></li>
+            <li>Секрет, который я взяла у очень успешных и богатых женщин<span class="topic">деньги</span></li>
+            <li>Главный принцип, который помогает мне идти к богатству и финансовой свободе<span class="topic">деньги</span></li>
+            <li>Сейчас расскажу про одно правило, которое помогает мне жить в той реальности, в которой я хочу<span class="topic">состояние</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">У меня есть одна …, которая работает …</p><ul class="mine">
+            <li>У меня есть одна техника исправления желаний, которая работает просто безотказно<span class="topic">состояние</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Всего одна мысль, которую нужно понять, чтобы …</p><ul class="mine">
+            <li>Всего одна мысль, которую нужно понять, чтобы начать делать результаты в любой сфере<span class="topic">жизнь</span></li>
+            <li>Мысль, которую должна услышать каждая девушка от 20 до 30<span class="topic">жизнь</span></li>
+            <li>Мысль, которая помогла мне выйти из сильного внутреннего кризиса и снова поверить в себя<span class="topic">состояние</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Всё, что нужно сделать …, чтобы …</p><ul class="mine">
+            <li>Всё, что нужно сделать любой девушке, чтобы жить жизнь своей мечты<span class="topic">образ жизни</span></li>
+            <li>Единственное, что нужно сделать каждой девушке, — это стать lowkey rich<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Если вы …, [совет в двух словах]</p><ul class="mine">
+            <li>Если вы чего-то очень сильно хотите, снижайте значимость<span class="topic">состояние</span></li>
+            <li>Если ты красивая, пользуйся этим<span class="topic">жизнь</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Если ты …, досмотри это видео до конца</p><ul class="mine">
+            <li>Досмотри это видео до конца, если сейчас ты проживаешь кризис или сложный этап<span class="topic">состояние</span></li>
+            <li>Если сейчас у тебя нет отношений и ты одинока, досмотри это видео до конца<span class="topic">отношения</span></li>
+            <li>Если ты ленивая, но очень амбициозная девушка, обязательно посмотри это видео<span class="topic">жизнь</span></li>
+            <li>Если вы проживаете кризис, то, возможно, это те самые слова, которые вам нужно услышать<span class="topic">состояние</span></li>
+            <li>Это видео нужно посмотреть каждой девушке, которая тратит очень много денег на свою «красоту»<span class="topic">внешность</span></li>
+            <li>Я мечтаю, чтобы это видео посмотрела каждая девушка, которая стремится к финансовой свободе<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">[число] книг / вещей / принципов, которые …</p><ul class="mine">
+            <li>5 книг, которые должна прочитать каждая девушка от 20 до 30 лет<span class="topic">саморазвитие</span></li>
+            <li>4 принципа lowkey rich во внешности, которые создают дорогой образ<span class="topic">внешность</span></li>
+            <li>Невероятно шикарные вещи, которые я замечаю у богатых женщин<span class="topic">образ жизни</span></li>
+            <li>Если тебе от 20 до 30, то эти принципы lowkey rich тебе точно нужно внедрить в свою жизнь<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Полная схема … / Быстрый тест, который …</p><ul class="mine">
+            <li>Полная схема ведения блога<span class="topic">блог</span></li>
+            <li>Быстрый тест, который определит вашу готовность к богатству и полной финансовой свободе<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Главный секрет …</p><ul class="mine">
+            <li>Главный секрет роскошных, счастливых женщин<span class="topic">жизнь</span></li>
+          </ul></div>
+        </div>
+      </article>
+      <article class="bk" id="hk2">
+        <div class="bk-head"><span class="bk-n">2</span><h3 class="script">цель</h3><span class="bk-c">11 заголовков</span></div>
+        <p class="bk-why">Вы не говорите, что уже всего добились. Вы показываете путь прямо сейчас: «посмотрите, как я иду к цели». За этим хочется наблюдать. Этот тип подходит, даже если большого результата ещё нет: тогда не нужно учить, достаточно делиться своим путём</p>
+        <div class="groups">
+          <div class="fg"><p class="fl">Мне … лет, и я иду к …</p><ul class="mine">
+            <li>Мне 25 лет, и я иду к цели 1 млн $ капитала<span class="topic">деньги</span></li>
+            <li>Мне 26 лет, я иду к капиталу 1 млн $, и вот что помогает мне делать это очень быстро<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">К … годам я планирую …</p><ul class="mine">
+            <li>К 35 годам я планирую стать неприлично богатой женщиной. И вот три шага, с которых я начала<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Что я начала делать как девушка, которая идёт к …</p><ul class="mine">
+            <li>Что я начала делать как девушка, которая идёт к цели в 1 млн $<span class="topic">деньги</span></li>
+            <li>От чего я добровольно отказалась как человек, который идёт к цели 1 млн $ капитала к 30 годам<span class="topic">деньги</span></li>
+            <li>Вещи, которые я никогда не сделаю как женщина, которая идёт к цели 1 млн $ капитала<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Если через … вы видите себя …, то …</p><ul class="mine">
+            <li>Если через 5 лет вы видите себя полностью финансово свободной, с выстроенным капиталом, пассивным доходом, то образ девушки lowkey rich — это именно то, что вам нужно<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Спустя … я наконец … / Через … я отправляюсь …</p><ul class="mine">
+            <li>Спустя 3 года я прилетела исполнять свою большую мечту<span class="topic">внешность</span></li>
+            <li>Через месяц я отправляюсь в путешествие мечты, в Кейптаун, и проживу там целых три месяца<span class="topic">путешествия</span></li>
+            <li>Много лет мечтаю о Париже, и у меня уже есть три отказа<span class="topic">путешествия</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Девушки, давайте …</p><ul class="mine">
+            <li>Девушки, давайте обнаглеем достаточно, чтобы ставить себе финансовые цели<span class="topic">деньги</span></li>
+          </ul></div>
+        </div>
+      </article>
+      <article class="bk" id="hk3">
+        <div class="bk-head"><span class="bk-n">3</span><h3 class="script">ролевая модель</h3><span class="bk-c">12 заголовков</span></div>
+        <p class="bk-why">Вы говорите из позиции своего результата. Не «как я исправила свои проблемы», а «вот что у меня получилось и что для этого понадобилось»</p>
+        <div class="groups">
+          <div class="fg"><p class="fl">Я … за …, и вот …</p><ul class="mine">
+            <li>Я набрала 75 тысяч подписчиков за 5 месяцев, и вот главные советы, которые должна услышать каждая, кто хочет вырастить свой блог<span class="topic">блог</span></li>
+            <li>Я веду блог уже 3 месяца, и вот главная мысль, которая помогла мне набрать 15 тысяч аудитории<span class="topic">блог</span></li>
+            <li>Я выложила 60 рилс и набрала 15 тысяч новой аудитории<span class="topic">блог</span></li>
+            <li>Принципы lowkey rich блога, с помощью которых я набрала 20 тысяч аудитории<span class="topic">блог</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">…, хотя раньше …</p><ul class="mine">
+            <li>Один рилс принёс мне 13 000 аудитории за два дня, хотя раньше мои просмотры выглядели так<span class="topic">блог</span></li>
+            <li>За 3 недели я набрала 6 000 подписчиков, хотя до этого мой блог не рос 2,5 года<span class="topic">блог</span></li>
+            <li>В моём блоге 90 тысяч подписчиков, хотя даже год назад я и подумать не могла о таких цифрах<span class="topic">блог</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">… назад …, а сегодня … / Эта цифра висела у меня на карте желаний</p><ul class="mine">
+            <li>Год назад на моих счетах было 0. А сегодня моих накоплений хватит на годы вперёд<span class="topic">деньги</span></li>
+            <li>В моём блоге 50 тысяч аудитории. Эта цифра висела у меня на карте желаний<span class="topic">блог</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Приняв …, я сама создала себе …</p><ul class="mine">
+            <li>Приняв этот жёсткий денежный закон, я сама создала себе жизнь мечты<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Оказывается, …</p><ul class="mine">
+            <li>Оказывается, меньше чем за год можно кардинально изменить свою жизнь. Практически всё, что я загадала, сбылось<span class="topic">жизнь</span></li>
+            <li>Меньше чем за год вы можете кардинально изменить свою жизнь, даже если на это осталось всего 3 месяца<span class="topic">жизнь</span></li>
+          </ul></div>
+        </div>
+      </article>
+      <article class="bk" id="hk4">
+        <div class="bk-head"><span class="bk-n">4</span><h3 class="script">противоречие</h3><span class="bk-c">34 заголовка</span></div>
+        <p class="bk-why">Берём общественное мнение и спокойно встаём на другую сторону. Человек либо узнаёт себя, либо хочет поспорить, и в обоих случаях досматривает</p>
+        <div class="groups">
+          <div class="fg"><p class="fl">Пока все …, я … / …, так уж у нас принято в обществе</p><ul class="mine">
+            <li>Экономить — это не круто, так уж у нас принято в обществе<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Я больше не …, потому что …</p><ul class="mine">
+            <li>Я больше не хочу богатого мужа, теперь я просто хочу стать lowkey rich<span class="topic">отношения</span></li>
+            <li>Я больше не ищу богатого мужа, потому что, оказывается, стать богатой самой тоже очень легко<span class="topic">отношения</span></li>
+            <li>Тебе больше не нужно искать богатого мужа<span class="topic">отношения</span></li>
+            <li>Зачем вообще искать богатого мужа?<span class="topic">отношения</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Я живу так, будто … / Я уже …</p><ul class="mine">
+            <li>Я живу так, будто никогда не выйду замуж и вообще никогда не влюблюсь<span class="topic">отношения</span></li>
+            <li>Я уже два года без отношений<span class="topic">отношения</span></li>
+            <li>Я не могу повлиять на то, когда у меня появится муж. Но я могу повлиять на то, какую жизнь к этому моменту создам себе сама<span class="topic">отношения</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">У меня есть возможность …, но я осознанно этого не делаю</p><ul class="mine">
+            <li>У меня есть возможность купить квартиру, но я осознанно этого не делаю<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Настоящее … — это не … / … больше не показатель …</p><ul class="mine">
+            <li>Настоящее богатство — это не сумочка Birkin<span class="topic">статус</span></li>
+            <li>Настоящее богатство — это не количество вещей в твоём гардеробе<span class="topic">статус</span></li>
+            <li>Люкс больше не является показателем вашего успеха<span class="topic">статус</span></li>
+            <li>Квартира больше не показатель богатства<span class="topic">деньги</span></li>
+            <li>Новая мода — это быть lowkey rich<span class="topic">статус</span></li>
+            <li>Самая большая роскошь для женщины — это не богатый муж и даже не роскошный образ жизни<span class="topic">образ жизни</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">… — это … / … не найдут тебя, если …</p><ul class="mine">
+            <li>Женщина без денег — это женщина без власти<span class="topic">деньги</span></li>
+            <li>Большие деньги не найдут тебя, если ты не заявляешь о себе<span class="topic">деньги</span></li>
+            <li>Моё хобби в этой жизни — это зарабатывать деньги<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Наверное, это многих расстроит, но …</p><ul class="mine">
+            <li>Наверное, это многих расстроит, но если тебе 20 с чем-то, сейчас не время искать своего человека<span class="topic">отношения</span></li>
+            <li>Наверное, это может показаться странным, но я очень везучий по жизни человек<span class="topic">состояние</span></li>
+            <li>Молодость — это самое лучшее время, чтобы упорно работать<span class="topic">жизнь</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Если вам кажется, что …, вы очень сильно ошибаетесь</p><ul class="mine">
+            <li>Если вам кажется, что подъёмы в 6 утра не имеют никакого отношения к деньгам, вы очень сильно ошибаетесь<span class="topic">привычки</span></li>
+            <li>То, чем ты занимаешься, пока тебя никто не видит, на самом деле формирует тебя как личность<span class="topic">привычки</span></li>
+            <li>Если вы девушка от 20 до 30 лет и всё ещё тратите свои деньги под ноль, то через 10 лет ситуация станет только хуже<span class="topic">деньги</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Главное правило …: … / В чём я переобулась, когда …</p><ul class="mine">
+            <li>Главное правило блогинга: то, чего вы больше всего стесняетесь, — на этом ваш блог и выстрелит<span class="topic">блог</span></li>
+            <li>В чём я переобулась, когда у меня появились мозги<span class="topic">жизнь</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Все боятся делать … / Если раньше …, то сейчас …</p><ul class="mine">
+            <li>Все боятся делать то единственное, что работает в социальных сетях<span class="topic">блог</span></li>
+            <li>Если раньше всех цепляла правильность и структурность, то сейчас работает один принцип<span class="topic">блог</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Знаете, что отличает …? / Можно как угодно относиться к …, но …</p><ul class="mine">
+            <li>Знаете, что отличает действительно успешных женщин, да и в целом людей, от тех, кто стоит на одном месте?<span class="topic">жизнь</span></li>
+            <li>Знаете, что общего у этих прекрасных женщин? Деньги<span class="topic">деньги</span></li>
+            <li>Можно как угодно относиться к Хейли Бибер, но она абсолютный гений маркетинга<span class="topic">маркетинг</span></li>
+          </ul></div>
+          <div class="fg"><p class="fl">Вы заметили, что …? / Большинство … / Кажется, нам всем пора …</p><ul class="mine">
+            <li>Вы заметили, как всё вокруг создано для того, чтобы люди брали ипотеки?<span class="topic">деньги</span></li>
+            <li>Большинство тратит деньги в ноль из месяца в месяц, потому что наши родители не учат нас правильным отношениям с деньгами<span class="topic">деньги</span></li>
+            <li>Кажется, нам всем пора перестать подчёркивать свою значимость покупками<span class="topic">статус</span></li>
+          </ul></div>
+        </div>
+      </article>
+    </div>
+    <div class="task">
+      <div class="t-title">мои варианты заголовков</div>
+      <div><label for="hk">Раскрутите 2–3 формулы под свою тему <span>— каждый вариант с новой строки</span></label><textarea id="hk" data-save></textarea></div>
+    </div>
+  </section>
+
   <section id="save">
     <div class="task">
       <div class="t-title">моя неделя</div>
       <div class="week" id="week" aria-label="Выложенные рилс"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
-      <button class="copy-btn" id="copy" type="button">скопировать все сценарии</button>
+      <button class="copy-btn" id="copy" type="button">скопировать все сценарии и заголовки</button>
       <p class="copy-status" id="copy-status" aria-live="polite"></p>
       <textarea id="copy-fallback" readonly hidden aria-label="Все сценарии"></textarea>
       <p class="small-note">Ваши заголовки и сценарии сохраняются только в этом браузере. Если откроете материал на другом телефоне или очистите браузер, поля будут пустыми. Нажмите кнопку, и всё скопируется одним текстом: вставьте его в заметки или в «Избранное» в Telegram</p>
@@ -519,6 +773,8 @@ footer{padding-top:40px;font-size:.85rem;color:var(--muted);text-align:center}
       parts.push(document.getElementById("s"+i).value.trim()||"—");
       parts.push("");
     }
+    var hk=document.getElementById("hk").value.trim();
+    if(hk){parts.push("Мои варианты заголовков:");parts.push(hk);parts.push("")}
     var text=parts.join("\n");
     function fallback(){fb.hidden=false;fb.value=text;fb.focus();fb.select();st.textContent="Выделила текст ниже: скопируйте его вручную"}
     try{navigator.clipboard.writeText(text).then(function(){fb.hidden=true;st.textContent="Скопировано! Вставьте в заметки"},fallback)}catch(e){fallback()}
